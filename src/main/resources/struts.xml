@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN"
+        "http://struts.apache.org/dtds/struts-6.0.dtd">
+<struts>
+    <!-- Enable developer mode for better error messages and reload features -->
+    <constant name="struts.devMode" value="true" />
+    <constant name="struts.enable.DynamicMethodInvocation" value="false" />
+    <constant name="struts.action.extension" value="action,," />
+
+    <package name="default" extends="struts-default" namespace="/">
+        <!-- Root Action -->
+        <action name="" class="com.attendance.action.AttendanceAction" method="list">
+            <result name="success">/list.jsp</result>
+        </action>
+
+        <!-- Index Action -->
+        <action name="index" class="com.attendance.action.AttendanceAction" method="list">
+            <result name="success">/list.jsp</result>
+        </action>
+
+        <!-- List and Dashboard -->
+        <action name="list" class="com.attendance.action.AttendanceAction" method="list">
+            <result name="success">/list.jsp</result>
+        </action>
+
+        <!-- View Request -->
+        <action name="view" class="com.attendance.action.AttendanceAction" method="view">
+            <result name="success">/view.jsp</result>
+            <result name="error" type="redirectAction">list</result>
+        </action>
+
+        <!-- Edit Form -->
+        <action name="edit" class="com.attendance.action.AttendanceAction" method="edit">
+            <result name="success">/form.jsp</result>
+            <result name="error" type="redirectAction">list</result>
+        </action>
+
+        <!-- Save Request (Add) -->
+        <action name="save" class="com.attendance.action.AttendanceAction" method="save">
+            <result name="success" type="redirectAction">list</result>
+            <result name="error">/form.jsp</result>
+        </action>
+
+        <!-- Update Request (Edit Submit) -->
+        <action name="update" class="com.attendance.action.AttendanceAction" method="update">
+            <result name="success" type="redirectAction">list</result>
+            <result name="error">/form.jsp</result>
+        </action>
+
+        <!-- Delete Request -->
+        <action name="delete" class="com.attendance.action.AttendanceAction" method="delete">
+            <result name="success" type="redirectAction">list</result>
+            <result name="error" type="redirectAction">list</result>
+        </action>
+    </package>
+</struts>
